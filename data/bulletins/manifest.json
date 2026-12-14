@@ -1,0 +1,52 @@
+{
+  "_comment": "Put the downloaded PDFs in this folder under the file names below. Fields are used as document metadata at ingestion. Files not listed here are still ingested, with title from the file name and no effective date.",
+  "rbi-nbfc-kyc-directions-2025.pdf": {
+    "doc_id": "rbi-nbfc-kyc-2025",
+    "title": "RBI (Non-Banking Financial Companies - Know Your Customer) Directions, 2025",
+    "regulator": "RBI",
+    "effective_date": "2025-11-28",
+    "source_url": "https://rbi.org.in/SCRIPTs/BS_ViewMasDirections.aspx?id=12943"
+  },
+  "rbi-nbfc-credit-facilities-directions-2025.pdf": {
+    "doc_id": "rbi-nbfc-credit-facilities-2025",
+    "title": "RBI (Non-Banking Financial Companies - Credit Facilities) Directions, 2025",
+    "regulator": "RBI",
+    "effective_date": "2025-11-28",
+    "source_url": "https://rbi.org.in/scriptS/BS_ViewMasDirections.aspx?id=12957"
+  },
+  "rbi-nbfc-governance-directions-2025.pdf": {
+    "doc_id": "rbi-nbfc-governance-2025",
+    "title": "RBI (Non-Banking Financial Companies - Governance) Directions, 2025",
+    "regulator": "RBI",
+    "effective_date": "2025-11-28",
+    "source_url": "https://www.rbi.org.in/SCRIPTs/BS_ViewMasDirections.aspx?id=12960"
+  },
+  "rbi-fraud-risk-management-nbfc-2024.pdf": {
+    "doc_id": "rbi-fraud-risk-nbfc-2024",
+    "title": "RBI Master Directions on Fraud Risk Management in NBFCs (including HFCs), 2024",
+    "regulator": "RBI",
+    "effective_date": "2024-07-15",
+    "source_url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12704"
+  },
+  "rbi-it-governance-risk-controls-2023.pdf": {
+    "doc_id": "rbi-it-governance-2023",
+    "title": "RBI (Information Technology Governance, Risk, Controls and Assurance Practices) Directions, 2023",
+    "regulator": "RBI",
+    "effective_date": "2024-04-01",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasterDirections.aspx?id=12562"
+  },
+  "rbi-outsourcing-it-services-2023.pdf": {
+    "doc_id": "rbi-it-outsourcing-2023",
+    "title": "RBI (Outsourcing of Information Technology Services) Directions, 2023",
+    "regulator": "RBI",
+    "effective_date": "2023-10-01",
+    "source_url": "https://www.rbi.org.in/SCRIPTs/BS_ViewMasDirections.aspx?id=12486"
+  },
+  "sebi-cscrf-2024.pdf": {
+    "doc_id": "sebi-cscrf-2024",
+    "title": "SEBI Cybersecurity and Cyber Resilience Framework (CSCRF) for SEBI Regulated Entities",
+    "regulator": "SEBI",
+    "effective_date": "2025-01-01",
+    "source_url": "https://www.sebi.gov.in/legal/circulars/aug-2024/cybersecurity-and-cyber-resilience-framework-cscrf-for-sebi-regulated-entities-res-_85964.html"
+  }
+}
