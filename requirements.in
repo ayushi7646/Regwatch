@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+structlog
+asyncpg
+redis
+qdrant-client
+httpx
+python-multipart
+pdfplumber
+snowballstemmer
+langgraph
+langgraph-checkpoint-postgres
+psycopg[binary,pool]
+sentence-transformers
+numpy

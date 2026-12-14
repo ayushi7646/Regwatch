@@ -1,0 +1,51 @@
+[project]
+name = "regwatch"
+version = "0.1.0"
+description = "Agentic regulatory compliance engine"
+requires-python = ">=3.11,<3.12"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ASYNC", "S", "BLE", "RUF", "SIM", "PT"]
+ignore = ["BLE001"]  # broad except is intentional in readiness probes (they report, never raise)
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI's dependency-injection idiom puts these calls in argument defaults by design
+extend-immutable-calls = ["fastapi.Depends", "fastapi.File", "fastapi.Form", "fastapi.Header"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]  # assert and fake secrets are fine in tests
+# these modules normalise typographic dashes/quotes, so the characters appear on purpose
+"ingestion/cleaning.py" = ["RUF001"]
+"ingestion/parsers.py" = ["RUF001"]
+"agents/citations.py" = ["RUF001"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+filterwarnings = [
+  # in-process Qdrant (tests only) ignores payload indexes; the server used in compose honours them
+  "ignore:Payload indexes have no effect in the local Qdrant:UserWarning",
+]
+addopts = "-m 'not live and not eval'"
+markers = [
+  "integration: needs real Postgres/Redis (set REGWATCH_TEST_POSTGRES_DSN / REGWATCH_TEST_REDIS_URL)",
+  "live: calls real LLM APIs (opt-in, costs money): pytest -m live",
+  "eval: golden-set regression against the real models and index (opt-in): pytest -m eval",
+]
+
+[tool.vulture]
+paths = ["app", "core", "ingestion", "retrieval", "llm", "agents", "scripts", "tests"]
+min_confidence = 60
+# Names used by frameworks rather than called directly: route handlers, fixtures, validators,
+# pydantic/TypedDict fields read via string keys or serialisation.
+ignore_decorators = ["@router.*", "@app.*", "@pytest.fixture", "@field_validator"]
+ignore_names = [
+  "lifespan", "model_config", "latency_ms", "pytestmark", "excerpt", "applicability",
+  "dropped_obligations", "obligations_truncated", "citations", "failed_stage",
+  "result_url", "stream_url", "duplicate_of", "injection_suspected", "unsupported_claims",
+]
