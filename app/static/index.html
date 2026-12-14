@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RegWatch</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #f5f6f8; --panel: #ffffff; --ink: #1c2330; --muted: #5f6b7a; --line: #e2e6ec;
+    --accent: #1f4fd1; --accent-ink: #ffffff;
+    --full: #b42318; --full-bg: #fdecea; --partial: #a15c00; --partial-bg: #fff4e0;
+    --ok: #12703e; --ok-bg: #e6f5ec; --na: #4a5563; --na-bg: #eef0f3;
+    --nomatch: #1d5fa8; --nomatch-bg: #e7f0fb; --review: #6b3fb5; --review-bg: #f1ebfb;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header { display: flex; align-items: center; gap: 16px; padding: 14px 24px; background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand h1 { margin: 0; font-size: 18px; letter-spacing: -0.01em; }
+  .brand span { color: var(--muted); font-size: 13px; }
+  .spacer { flex: 1; }
+  .pill { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--na-bg); color: var(--na); white-space: nowrap; }
+  .pill.ready { background: var(--ok-bg); color: var(--ok); }
+  .pill.degraded { background: var(--partial-bg); color: var(--partial); }
+  .pill.down { background: var(--full-bg); color: var(--full); }
+  .keybox { display: flex; gap: 8px; align-items: center; }
+  input[type=text], input[type=password], input[type=date] { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+  input[type=password] { width: 240px; }
+  button { font: inherit; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  main { display: grid; grid-template-columns: 340px 1fr; gap: 20px; padding: 20px 24px; max-width: 1400px; margin: 0 auto; }
+  @media (max-width: 960px) { main { grid-template-columns: 1fr; } input[type=password] { width: 160px; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+  .panel + .panel { margin-top: 16px; }
+  .panel h2 { margin: 0 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .stack > * + * { margin-top: 8px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .list { list-style: none; margin: 0; padding: 0; max-height: 280px; overflow: auto; }
+  .list li { padding: 8px 10px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
+  .list li:hover { background: var(--bg); }
+  .list li.active { border-color: var(--accent); background: #eef3ff; }
+  .list .t { font-weight: 600; }
+  .list .s { color: var(--muted); font-size: 12px; }
+  .muted { color: var(--muted); }
+  .error { color: var(--full); }
+  .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0 4px; }
+  .step { border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; }
+  .step .n { font-size: 12px; color: var(--muted); }
+  .step .l { font-weight: 600; }
+  .step .d { font-size: 12px; color: var(--muted); min-height: 18px; }
+  .step.running { border-color: var(--accent); box-shadow: 0 0 0 3px #e3eaff; }
+  .step.done { border-color: #b9e3c9; background: #f6fcf8; }
+  .step.failed { border-color: #f3b8b2; background: #fff7f6; }
+  .step.skipped { opacity: .55; }
+  .summary { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 12px; }
+  .chip { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: #fff; cursor: pointer; font-size: 13px; }
+  .chip.on { border-color: var(--ink); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 6px; }
+  .v-FULL_GAP { background: var(--full-bg); color: var(--full); }
+  .v-PARTIAL_GAP { background: var(--partial-bg); color: var(--partial); }
+  .v-COMPLIANT { background: var(--ok-bg); color: var(--ok); }
+  .v-NOT_APPLICABLE, .v-UNDETERMINED { background: var(--na-bg); color: var(--na); }
+  .v-NO_AFFECTED_POLICY { background: var(--nomatch-bg); color: var(--nomatch); }
+  .v-NEEDS_REVIEW { background: var(--review-bg); color: var(--review); }
+  .ob { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-top: 12px; background: #fff; }
+  .ob-head { display: flex; gap: 10px; align-items: flex-start; }
+  .ob-id { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .ob-text { font-weight: 600; flex: 1; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  blockquote { margin: 8px 0; padding: 6px 10px; border-left: 3px solid var(--line); background: var(--bg); border-radius: 0 6px 6px 0; white-space: pre-wrap; }
+  blockquote .src { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+  .sub { margin-top: 10px; }
+  .sub h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .clause, .rec { border-top: 1px dashed var(--line); padding: 8px 0; }
+  .ver { font-size: 12px; }
+  .ver.yes { color: var(--ok); }
+  .ver.no { color: var(--full); }
+  .prio { font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+  .prio-HIGH { color: var(--full); } .prio-MEDIUM { color: var(--partial); } .prio-LOW { color: var(--na); }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .metric { border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+  .metric .k { font-size: 12px; color: var(--muted); }
+  .metric .v { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .warn { border: 1px solid #f1d39b; background: #fffaf0; border-radius: 8px; padding: 10px 12px; margin-top: 12px; }
+  .warn.danger { border-color: #f3b8b2; background: #fff7f6; }
+  .warn ul { margin: 6px 0 0; padding-left: 18px; }
+  details summary { cursor: pointer; color: var(--muted); }
+  .empty { padding: 40px; text-align: center; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><h1>RegWatch</h1><span>Regulatory compliance engine</span></div>
+  <span id="health" class="pill">checking…</span>
+  <div class="spacer"></div>
+  <form class="keybox" id="keyForm">
+    <input id="apiKey" type="password" placeholder="API key (X-API-Key)" autocomplete="off" aria-label="API key">
+    <button type="submit">Connect</button>
+  </form>
+</header>
+
+<main>
+  <aside>
+    <section class="panel stack">
+      <h2>Upload a bulletin</h2>
+      <form id="uploadForm" class="stack">
+        <input id="file" type="file" accept=".pdf,.md,.txt" aria-label="Bulletin file">
+        <input id="title" type="text" placeholder="Title (optional)">
+        <div class="row"><label class="muted" for="effDate">Effective date</label><input id="effDate" type="date"></div>
+        <button class="primary" type="submit">Upload and index</button>
+        <div id="uploadMsg" class="muted"></div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Bulletins</h2>
+      <ul id="bulletins" class="list"><li class="muted">Connect with your API key.</li></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Recent analyses</h2>
+      <ul id="runs" class="list"><li class="muted">None yet.</li></ul>
+    </section>
+  </aside>
+
+  <section>
+    <div class="panel">
+      <div class="row">
+        <div style="flex:1">
+          <h2 style="margin:0">Analysis</h2>
+          <div id="selected" class="muted">Select a bulletin on the left.</div>
+        </div>
+        <button id="runBtn" class="primary" disabled>Analyse bulletin</button>
+      </div>
+      <div id="timeline" class="timeline"></div>
+      <div id="runMsg" class="muted"></div>
+    </div>
+
+    <div class="panel" id="resultPanel" style="margin-top:16px">
+      <div class="empty" id="emptyState">Results appear here: each obligation, the policy clauses it affects, the gap verdict and recommendations with verified quotes.</div>
+      <div id="result" hidden></div>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+// All document text is untrusted (it comes from uploaded bulletins and policies), so the UI only
+// ever inserts it as text nodes via el(); it is never parsed as HTML.
+
+const STAGES = [
+  ["extract_obligations", "Extract obligations"],
+  ["retrieve_policies", "Find affected clauses"],
+  ["analyse_impact", "Analyse impact"],
+  ["write_recommendations", "Write recommendations"],
+];
+const VERDICTS = {
+  FULL_GAP: ["Full gap", "Policy permits what the obligation prohibits, or has no provision."],
+  PARTIAL_GAP: ["Partial gap", "Covered, but a parameter is weaker or an element is missing."],
+  COMPLIANT: ["Compliant", "A policy clause meets the obligation."],
+  NOT_APPLICABLE: ["Not applicable", "Does not apply to this company or these clauses."],
+  NO_AFFECTED_POLICY: ["No matching clause", "No policy clause addresses this. Review for a possibly missing provision."],
+  NEEDS_REVIEW: ["Needs review", "The verdict rested on evidence that could not be verified."],
+  UNDETERMINED: ["Undetermined", "Analysis did not complete for this obligation."],
+};
+const TERMINAL = new Set(["completed", "completed_with_warnings", "partial", "no_affected_policy", "failed"]);
+
+const $ = (id) => document.getElementById(id);
+const state = { key: sessionStorage.getItem("rw_key") || "", selected: null, filter: null, result: null, streamAbort: null };
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") node.className = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v);
+  }
+  for (const c of children.flat()) {
+    if (c === null || c === undefined || c === false) continue;
+    node.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return node;
+}
+
+// replaceChildren() neither flattens arrays nor skips null, so normalise first.
+function setChildren(node, ...children) {
+  node.replaceChildren(...children.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false));
+}
+
+async function api(path, opts = {}) {
+  const res = await fetch(path, { ...opts, headers: { ...(opts.headers || {}), "X-API-Key": state.key } });
+  if (res.status === 401) throw new Error("Invalid or missing API key.");
+  if (res.status === 429) throw new Error(`Rate limited. Retry in ${res.headers.get("Retry-After") || "a few"} s.`);
+  let body = null;
+  try { body = await res.json(); } catch { /* empty body */ }
+  if (!res.ok) throw new Error((body && body.detail && (typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail))) || `HTTP ${res.status}`);
+  return body;
+}
+
+function fmtDate(s) { return s ? new Date(s).toLocaleString() : ""; }
+function fmtMs(ms) { return ms === undefined || ms === null ? "–" : ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`; }
+function fmtClauses(c) { if (!c) return "clause –"; const parts = c.split(","); return `${parts.length > 1 ? "clauses" : "clause"} ${parts.join(", ")}`; }
+
+async function loadHealth() {
+  const pill = $("health");
+  try {
+    const r = await (await fetch("/ready")).json();
+    const llm = (r.llm_providers || []).join(" → ") || "no LLM";
+    pill.textContent = `${r.status} · models ${r.models} · ${llm}`;
+    pill.className = "pill " + (r.status === "ready" ? "ready" : r.status === "degraded" ? "degraded" : "down");
+  } catch {
+    pill.textContent = "API unreachable"; pill.className = "pill down";
+  }
+}
+
+async function loadBulletins() {
+  const ul = $("bulletins");
+  try {
+    const rows = await api("/bulletins");
+    ul.replaceChildren(...(rows.length ? rows.map((b) => el("li", {
+      class: state.selected && state.selected.doc_id === b.doc_id ? "active" : "",
+      onclick: () => selectBulletin(b),
+    }, el("div", { class: "t" }, b.title), el("div", { class: "s" },
+      [b.regulator, `${b.chunks} chunks`, b.effective_date && `effective ${b.effective_date}`].filter(Boolean).join(" · ")))) :
+      [el("li", { class: "muted" }, "No bulletins yet. Upload one above.")]));
+  } catch (e) { ul.replaceChildren(el("li", { class: "error" }, e.message)); }
+}
+
+async function loadRuns() {
+  const ul = $("runs");
+  try {
+    const rows = await api("/analyses?limit=15");
+    ul.replaceChildren(...(rows.length ? rows.map((r) => el("li", { onclick: () => openRun(r.run_id) },
+      el("div", { class: "t" }, r.bulletin_title),
+      el("div", { class: "s" }, `${r.status} · ${fmtDate(r.created_at)}`))) : [el("li", { class: "muted" }, "None yet.")]));
+  } catch (e) { ul.replaceChildren(el("li", { class: "error" }, e.message)); }
+}
+
+function selectBulletin(b) {
+  state.selected = b;
+  $("selected").textContent = `${b.title} (${b.doc_id})`;
+  $("runBtn").disabled = false;
+  loadBulletins();
+}
+
+function renderTimeline(stages) {
+  $("timeline").replaceChildren(...STAGES.map(([id, label], i) => {
+    const s = stages[id] || { status: "pending" };
+    const detail = s.status === "done" ? fmtMs(s.latency_ms) + (s.note ? ` · ${s.note}` : "")
+      : s.status === "running" ? "running…" : s.status === "failed" ? "failed" : s.status === "skipped" ? "skipped" : "";
+    return el("div", { class: `step ${s.status}` }, el("div", { class: "n" }, `Step ${i + 1}`),
+      el("div", { class: "l" }, label), el("div", { class: "d" }, detail));
+  }));
+}
+
+function stageNote(id, d) {
+  if (id === "extract_obligations") return `${d.obligations} obligations`;
+  if (id === "retrieve_policies") return `${d.matched}/${d.obligations} matched`;
+  if (id === "analyse_impact") return `${d.gaps} gaps`;
+  if (id === "write_recommendations") return `${d.recommendations} recs`;
+  return "";
+}
+
+// Applies one progress event to the timeline. Returns the run's terminal status, if this event carries it.
+function applyEvent(stages, ev) {
+  if (ev.stage === "run") return TERMINAL.has(ev.status) ? ev.status : null;
+  if (ev.status === "started") stages[ev.stage] = { status: "running" };
+  if (ev.status === "completed") stages[ev.stage] = { status: "done", latency_ms: ev.detail.latency_ms, note: stageNote(ev.stage, ev.detail) };
+  if (ev.status === "failed") stages[ev.stage] = { status: "failed" };
+  renderTimeline(stages);
+  return null;
+}
+
+const STREAM_STALL_MS = 5000;  // the server sends "retry:" at once, so silence means a buffering proxy
+const POLL_MS = 2000;
+const POLL_LIMIT_MS = 15 * 60 * 1000;
+
+// Reads the SSE stream. Resolves {finalStatus, lastId}; finalStatus is null if the stream stalled,
+// failed or ended early, and the caller then falls back to polling from lastId.
+async function readStream(runId, ctrl, stages) {
+  let lastId = 0, finalStatus = null, gotBytes = false;
+  const watchdog = setTimeout(() => { if (!gotBytes) ctrl.abort(); }, STREAM_STALL_MS);
+  try {
+    // EventSource cannot send headers, so read the SSE stream with fetch and parse it here.
+    const res = await fetch(`/analyses/${runId}/stream`, { headers: { "X-API-Key": state.key }, signal: ctrl.signal });
+    if (!res.ok || !res.body) return { finalStatus: null, lastId };
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      gotBytes = true;
+      buf += decoder.decode(value, { stream: true });
+      let idx;
+      while ((idx = buf.indexOf("\n\n")) >= 0) {
+        const block = buf.slice(0, idx); buf = buf.slice(idx + 2);
+        const lines = block.split("\n");
+        const dataLine = lines.find((l) => l.startsWith("data: "));
+        const idLine = lines.find((l) => l.startsWith("id: "));
+        if (!dataLine || !block.includes("event: progress")) continue;
+        if (idLine) lastId = Number(idLine.slice(4)) || lastId;
+        finalStatus = applyEvent(stages, JSON.parse(dataLine.slice(6))) || finalStatus;
+      }
+    }
+  } catch (e) {
+    if (e.name !== "AbortError") console.warn("stream error, falling back to polling", e);
+  } finally { clearTimeout(watchdog); }
+  return { finalStatus, lastId };
+}
+
+async function pollRun(runId, ctrl, stages, after) {
+  const started = Date.now();
+  while (!ctrl.signal.aborted && Date.now() - started < POLL_LIMIT_MS) {
+    const r = await api(`/analyses/${runId}/events?after=${after}`);
+    let finalStatus = null;
+    for (const ev of r.events) { after = ev.id; finalStatus = applyEvent(stages, ev) || finalStatus; }
+    if (finalStatus) return finalStatus;
+    await new Promise((res) => setTimeout(res, POLL_MS));
+  }
+  return null;
+}
+
+async function streamRun(runId) {
+  if (state.streamAbort) state.streamAbort.abort();
+  const stages = {};
+  renderTimeline(stages);
+  $("runMsg").textContent = "Running…";
+  let ctrl = new AbortController();
+  state.streamAbort = ctrl;
+  let { finalStatus, lastId } = await readStream(runId, ctrl, stages);
+  if (!finalStatus && state.streamAbort === ctrl) {
+    ctrl = new AbortController();
+    state.streamAbort = ctrl;
+    $("runMsg").textContent = "Running… (live stream unavailable here, checking every 2 s)";
+    finalStatus = await pollRun(runId, ctrl, stages, lastId);
+  }
+  for (const [id] of STAGES) if (!stages[id]) stages[id] = { status: "skipped" };
+  renderTimeline(stages);
+  $("runMsg").textContent = finalStatus ? `Finished: ${finalStatus.replaceAll("_", " ")}` : "Stopped waiting: open the run again from Recent analyses.";
+  return finalStatus;
+}
+
+async function startAnalysis() {
+  if (!state.selected) return;
+  $("runBtn").disabled = true;
+  try {
+    const run = await api("/analyses", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ bulletin_id: state.selected.doc_id }) });
+    loadRuns();
+    await streamRun(run.run_id);
+    await showResult(run.run_id);
+    loadRuns();
+  } catch (e) {
+    $("runMsg").replaceChildren(el("span", { class: "error" }, e.message));
+  } finally { $("runBtn").disabled = !state.selected; }
+}
+
+async function openRun(runId) {
+  try {
+    const r = await api(`/analyses/${runId}`);
+    if (!TERMINAL.has(r.status)) { await streamRun(runId); }
+    else { renderTimelineFromMetrics(r.metrics); $("runMsg").textContent = `Finished: ${r.status.replaceAll("_", " ")}`; }
+    await showResult(runId);
+  } catch (e) { $("runMsg").replaceChildren(el("span", { class: "error" }, e.message)); }
+}
+
+function renderTimelineFromMetrics(metrics) {
+  const stages = {};
+  for (const s of (metrics && metrics.stages) || []) stages[s.stage] = { status: s.status === "ok" ? "done" : "failed", latency_ms: s.latency_ms };
+  for (const [id] of STAGES) if (!stages[id]) stages[id] = { status: "skipped" };
+  renderTimeline(stages);
+}
+
+async function showResult(runId) {
+  const r = await api(`/analyses/${runId}`);
+  state.result = r; state.filter = null;
+  renderResult();
+}
+
+function quote(label, text, verified) {
+  if (!text) return el("div", { class: "ver no" }, `✕ ${label}: quote could not be verified against the source, so it was dropped`);
+  return el("blockquote", {}, el("span", { class: "src" }, `${label}${verified === false ? " (unverified)" : ""}`), text);
+}
+
+function renderObligation(ob) {
+  const [vlabel, vhint] = VERDICTS[ob.verdict] || [ob.verdict, ""];
+  const clauses = (ob.affected_clauses || []).filter((a) => a.label !== "NOT_APPLICABLE");
+  const na = (ob.affected_clauses || []).length - clauses.length;
+  return el("article", { class: "ob" },
+    el("div", { class: "ob-head" },
+      el("span", { class: "ob-id" }, ob.obligation_id),
+      el("div", { class: "ob-text" }, ob.text),
+      el("span", { class: `badge v-${ob.verdict}`, title: vhint }, vlabel)),
+    el("div", { class: "hint" }, vhint),
+    quote("Bulletin source", ob.source_span),
+    clauses.length ? el("div", { class: "sub" }, el("h4", {}, "Affected policy clauses"),
+      clauses.map((a) => el("div", { class: "clause" },
+        el("div", { class: "row" }, el("span", { class: `badge v-${a.label}` }, (VERDICTS[a.label] || [a.label])[0]),
+          el("strong", {}, `${a.title}, ${fmtClauses(a.clause)}`),
+          el("span", { class: `ver ${a.citations_verified ? "yes" : "no"}` }, a.citations_verified ? "✓ quotes verified" : "✕ unverified")),
+        el("div", {}, a.reasoning),
+        a.policy_quote ? quote("Policy", a.policy_quote) : null))) : null,
+    na ? el("div", { class: "hint" }, `${na} other retrieved clause(s) judged not applicable.`) : null,
+    (ob.recommendations || []).length ? el("div", { class: "sub" }, el("h4", {}, "Recommendations"),
+      ob.recommendations.map((rec) => el("div", { class: "rec" },
+        el("div", { class: "row" }, el("span", { class: `prio prio-${rec.priority}` }, rec.priority),
+          el("strong", {}, `${rec.title}, ${fmtClauses(rec.clause)}`),
+          el("span", { class: `ver ${rec.citation_verified ? "yes" : "no"}` }, rec.citation_verified ? "✓ citations verified" : "✕ citation dropped")),
+        el("div", {}, rec.action),
+        rec.proposed_text ? el("details", {}, el("summary", {}, "Proposed wording"), el("blockquote", {}, rec.proposed_text)) : null,
+        quote("Bulletin", rec.bulletin_quote, rec.citation_verified),
+        quote("Policy", rec.policy_quote, rec.citation_verified)))) : null);
+}
+
+function renderResult() {
+  const r = state.result;
+  $("emptyState").hidden = true;
+  const box = $("result"); box.hidden = false;
+  if (!r.result) { box.replaceChildren(el("div", { class: "error" }, `Run ${r.status}: no result.`)); return; }
+  const res = r.result, m = r.metrics || {};
+  const counts = res.summary.verdicts || {};
+  const obligations = res.obligations.filter((o) => !state.filter || o.verdict === state.filter);
+  const cv = res.citation_verification && res.citation_verification.overall;
+  const providers = Object.entries(m.providers_served || {}).map(([p, n]) => `${p} ${n}`).join(", ") || "cache";
+
+  const flags = res.injection_flags || [];
+  const warnings = (res.errors || []).filter((e) => !e.fatal);
+  const fatal = (res.errors || []).filter((e) => e.fatal);
+
+  setChildren(box,
+    el("div", { class: "row" }, el("h2", { style: "margin:0;flex:1" }, res.bulletin.title),
+      el("span", { class: "muted" }, `${r.status.replaceAll("_", " ")} · ${fmtDate(r.finished_at)}`)),
+    el("div", { class: "metrics", style: "margin:12px 0" },
+      metric("Obligations", res.summary.obligations),
+      metric("Recommendations", res.summary.recommendations),
+      metric("Citations verified", cv && cv.pass_rate !== null ? `${Math.round(cv.pass_rate * 100)}%` : "–"),
+      metric("Total time", fmtMs(m.total_latency_ms)),
+      metric("LLM calls", `${m.llm_calls ?? 0} (${providers})`),
+      metric("Tokens in / out", `${m.input_tokens ?? 0} / ${m.output_tokens ?? 0}`)),
+    flags.length ? el("div", { class: "warn danger" }, el("strong", {}, `⚠ Possible prompt injection in ${flags.length} passage(s). Treated as data, but review the source documents.`),
+      el("ul", {}, flags.slice(0, 6).map((f) => el("li", {}, `${f.source} ${f.chunk_id}: ${f.rule} · "${f.excerpt}"`)))) : null,
+    fatal.length ? el("div", { class: "warn danger" }, el("strong", {}, "Run stopped early. Partial result shown."),
+      el("ul", {}, fatal.map((e) => el("li", {}, `${e.stage}: ${e.error_type}: ${e.message}`)))) : null,
+    warnings.length ? el("div", { class: "warn" }, el("strong", {}, `${warnings.length} warning(s)`),
+      el("ul", {}, warnings.map((e) => el("li", {}, `${e.stage}: ${e.message}`)))) : null,
+    el("div", { class: "summary", style: "margin-top:12px" },
+      el("button", { class: `chip ${state.filter ? "" : "on"}`, onclick: () => { state.filter = null; renderResult(); } }, `All ${res.obligations.length}`),
+      Object.entries(counts).map(([v, n]) => el("button", { class: `chip ${state.filter === v ? "on" : ""}`, onclick: () => { state.filter = v; renderResult(); } },
+        el("span", { class: `badge v-${v}` }, (VERDICTS[v] || [v])[0]), ` ${n}`))),
+    obligations.length ? obligations.map(renderObligation) : el("div", { class: "empty" }, "No obligations in this view."),
+  );
+}
+
+function metric(k, v) { return el("div", { class: "metric" }, el("div", { class: "k" }, k), el("div", { class: "v" }, String(v))); }
+
+async function upload(e) {
+  e.preventDefault();
+  const f = $("file").files[0];
+  const msg = $("uploadMsg");
+  if (!f) { msg.replaceChildren(el("span", { class: "error" }, "Choose a PDF, Markdown or text file.")); return; }
+  const fd = new FormData();
+  fd.append("file", f);
+  if ($("title").value.trim()) fd.append("title", $("title").value.trim());
+  if ($("effDate").value) fd.append("effective_date", $("effDate").value);
+  msg.textContent = "Uploading and indexing…";
+  try {
+    const r = await api("/bulletins", { method: "POST", body: fd });
+    msg.textContent = (r.status === "duplicate" ? `Same content as ${r.duplicate_of}; using that bulletin.`
+      : r.status === "unchanged" ? `Already indexed (${r.chunks} chunks), unchanged.` : `Indexed: ${r.chunks} chunks.`)
+      + (r.injection_suspected ? " ⚠ possible prompt injection detected." : "");
+    await loadBulletins();
+    selectBulletin({ doc_id: r.status === "duplicate" ? r.duplicate_of : r.doc_id, title: r.title });
+  } catch (err) { msg.replaceChildren(el("span", { class: "error" }, err.message)); }
+}
+
+async function connect(e) {
+  if (e) e.preventDefault();
+  state.key = $("apiKey").value.trim() || state.key;
+  sessionStorage.setItem("rw_key", state.key);
+  await Promise.all([loadBulletins(), loadRuns()]);
+}
+
+$("keyForm").addEventListener("submit", connect);
+$("uploadForm").addEventListener("submit", upload);
+$("runBtn").addEventListener("click", startAnalysis);
+renderTimeline({});
+loadHealth(); setInterval(loadHealth, 15000);
+if (state.key) { $("apiKey").value = state.key; connect(); }
+</script>
+</body>
+</html>
