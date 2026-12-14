@@ -1,0 +1,690 @@
+{
+  "_about": "Golden obligation -> expected Northwind policy clause(s) + expected gap label. Expected clauses and labels are exact by construction (the fictional policies were written with these gaps). Obligation texts are paraphrases of requirements in the listed RBI/SEBI documents: spot-check them against the downloaded PDFs before quoting them as regulatory fact. NO_AFFECTED_POLICY entries have no expected clause: the correct behaviour is the no-match path. Label rule: PARTIAL_GAP = requirement covered but a parameter is weaker (timeline, frequency, threshold, retention) or an element is optional/missing; FULL_GAP = the policy permits what is prohibited or has no provision at all.",
+  "items": [
+    {
+      "id": "G01",
+      "bulletin": "rbi-nbfc-kyc-2025",
+      "obligation": "Periodic updation of KYC shall be carried out at least once every two years for high-risk customers, once every eight years for medium-risk customers and once every ten years for low-risk customers.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-kyc-policy",
+          "clause": "6.1"
+        }
+      ],
+      "expected_label": "PARTIAL_GAP"
+    },
+    {
+      "id": "G02",
+      "bulletin": "rbi-nbfc-kyc-2025",
+      "obligation": "Where there is no change in KYC information, a self-declaration from the customer through registered email, registered mobile number or a letter shall be obtained for periodic updation.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-kyc-policy",
+          "clause": "6.2"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G03",
+      "bulletin": "rbi-nbfc-kyc-2025",
+      "obligation": "For a customer that is a company, the beneficial owner is the natural person who holds a controlling ownership interest of more than ten per cent of the shares, capital or profits of the company.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-kyc-policy",
+          "clause": "8.1"
+        }
+      ],
+      "expected_label": "PARTIAL_GAP"
+    },
+    {
+      "id": "G04",
+      "bulletin": "rbi-nbfc-kyc-2025",
+      "obligation": "No account shall be opened in an anonymous or fictitious or benami name.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-kyc-policy",
+          "clause": "3.1"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G05",
+      "bulletin": "rbi-nbfc-kyc-2025",
+      "obligation": "The Permanent Account Number or Form No. 60 shall be obtained from individual customers at the commencement of an account-based relationship.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-kyc-policy",
+          "clause": "4.1"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G06",
+      "bulletin": "rbi-nbfc-kyc-2025",
+      "obligation": "Suspicious transaction reports shall be furnished to FIU-IND within seven working days of arriving at a conclusion that a transaction is suspicious.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-kyc-policy",
+          "clause": "9.1"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G07",
+      "bulletin": "rbi-nbfc-kyc-2025",
+      "obligation": "Cash transaction reports for each month shall be submitted to FIU-IND by the 15th of the succeeding month.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-kyc-policy",
+          "clause": "9.2"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G08",
+      "bulletin": "rbi-nbfc-kyc-2025",
+      "obligation": "Records of the identity of customers and their addresses obtained while opening the account shall be preserved for at least five years after the business relationship has ended.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-data-retention-policy",
+          "clause": "2.1"
+        }
+      ],
+      "expected_label": "PARTIAL_GAP"
+    },
+    {
+      "id": "G09",
+      "bulletin": "rbi-nbfc-kyc-2025",
+      "obligation": "All necessary records of transactions shall be maintained for at least five years from the date of the transaction.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-data-retention-policy",
+          "clause": "2.1"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G10",
+      "bulletin": "rbi-nbfc-kyc-2025",
+      "obligation": "The regulated entity shall nominate a Designated Director and appoint a Principal Officer responsible for furnishing information to FIU-IND.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-kyc-policy",
+          "clause": "2.2"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G11",
+      "bulletin": "rbi-nbfc-kyc-2025",
+      "obligation": "Before opening an account, the regulated entity shall ensure that the customer's identity does not match any person or entity in the sanctions lists circulated by the RBI and the UN Security Council.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-kyc-policy",
+          "clause": "3.4"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G12",
+      "bulletin": "rbi-nbfc-kyc-2025",
+      "obligation": "Regulated entities that undertake a Video-based Customer Identification Process shall comply with the prescribed V-CIP infrastructure, procedure and record-keeping standards.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-kyc-policy",
+          "clause": "7.1"
+        }
+      ],
+      "expected_label": "NOT_APPLICABLE"
+    },
+    {
+      "id": "G13",
+      "bulletin": "rbi-nbfc-kyc-2025",
+      "obligation": "Customers shall be categorised as low, medium or high risk based on the assessment and risk perception of the regulated entity.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-kyc-policy",
+          "clause": "5.1"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G14",
+      "bulletin": "rbi-nbfc-kyc-2025",
+      "obligation": "Where the address of the customer has changed, the customer shall submit proof of the new address, which shall be verified by the regulated entity within two months.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-kyc-policy",
+          "clause": "6.3"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G15",
+      "bulletin": "rbi-nbfc-kyc-2025",
+      "obligation": "Regulated entities shall have an ongoing employee training programme on AML and KYC for front-line, compliance and operations staff.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-kyc-policy",
+          "clause": "11.1"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G16",
+      "bulletin": "rbi-nbfc-credit-facilities-2025",
+      "obligation": "All loan disbursals in digital lending shall be made directly into the bank account of the borrower without any pass-through or pool account of a Lending Service Provider.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-digital-lending-policy",
+          "clause": "3.1"
+        }
+      ],
+      "expected_label": "FULL_GAP"
+    },
+    {
+      "id": "G17",
+      "bulletin": "rbi-nbfc-credit-facilities-2025",
+      "obligation": "All loan repayments shall be made by the borrower directly into the bank account of the regulated entity.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-digital-lending-policy",
+          "clause": "3.2"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G18",
+      "bulletin": "rbi-nbfc-credit-facilities-2025",
+      "obligation": "Any fees or charges payable to Lending Service Providers shall be paid directly by the regulated entity and not charged by the LSP to the borrower.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-digital-lending-policy",
+          "clause": "2.3"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G19",
+      "bulletin": "rbi-nbfc-credit-facilities-2025",
+      "obligation": "A Key Fact Statement shall be provided to the borrower before the execution of the loan contract.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-digital-lending-policy",
+          "clause": "4.1"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G20",
+      "bulletin": "rbi-nbfc-credit-facilities-2025",
+      "obligation": "Borrowers shall be given a cooling-off period during which they may exit a digital loan by paying the principal and proportionate APR without any penalty.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-digital-lending-policy",
+          "clause": "5.1"
+        }
+      ],
+      "expected_label": "FULL_GAP"
+    },
+    {
+      "id": "G21",
+      "bulletin": "rbi-nbfc-credit-facilities-2025",
+      "obligation": "Digital lending apps shall not access the borrower's mobile phone resources such as files, media and contact list.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-digital-lending-policy",
+          "clause": "6.2"
+        }
+      ],
+      "expected_label": "FULL_GAP"
+    },
+    {
+      "id": "G22",
+      "bulletin": "rbi-nbfc-credit-facilities-2025",
+      "obligation": "Data collected through digital lending apps shall be stored only in servers located within India.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-data-retention-policy",
+          "clause": "3.2"
+        }
+      ],
+      "expected_label": "FULL_GAP"
+    },
+    {
+      "id": "G23",
+      "bulletin": "rbi-nbfc-credit-facilities-2025",
+      "obligation": "The regulated entity shall publish on its website the list of its digital lending apps and the Lending Service Providers engaged by it.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-digital-lending-policy",
+          "clause": "2.2"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G24",
+      "bulletin": "rbi-nbfc-credit-facilities-2025",
+      "obligation": "Before partnering with a Lending Service Provider, the regulated entity shall conduct due diligence on its technical abilities, data privacy policies and conduct with borrowers.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-digital-lending-policy",
+          "clause": "2.1"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G25",
+      "bulletin": "rbi-nbfc-credit-facilities-2025",
+      "obligation": "The details of the recovery agent authorised to contact a borrower in default shall be communicated to the borrower before the agent contacts the borrower.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-digital-lending-policy",
+          "clause": "7.1"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G26",
+      "bulletin": "rbi-nbfc-credit-facilities-2025",
+      "obligation": "Regulated entities shall appoint a nodal grievance redressal officer for digital lending complaints, whose contact details are displayed on the website and in the digital lending app.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-grievance-redressal-policy",
+          "clause": "3.1"
+        },
+        {
+          "doc_id": "nw-grievance-redressal-policy",
+          "clause": "2.2"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G27",
+      "bulletin": "rbi-nbfc-credit-facilities-2025",
+      "obligation": "On execution of the loan contract, a digitally signed copy of the loan agreement, KFS and sanction letter shall be sent to the borrower's registered email address.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-digital-lending-policy",
+          "clause": "4.2"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G28",
+      "bulletin": "rbi-responsible-lending-conduct",
+      "obligation": "Penalties for default shall be levied as penal charges and not as penal interest added to the rate of interest, and penal charges shall not be capitalised.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-fair-practices-code",
+          "clause": "3.1"
+        },
+        {
+          "doc_id": "nw-fair-practices-code",
+          "clause": "3.2"
+        }
+      ],
+      "expected_label": "FULL_GAP"
+    },
+    {
+      "id": "G29",
+      "bulletin": "rbi-responsible-lending-conduct",
+      "obligation": "Recovery agents shall not call borrowers before 8:00 a.m. or after 7:00 p.m.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-fair-practices-code",
+          "clause": "5.2"
+        }
+      ],
+      "expected_label": "PARTIAL_GAP"
+    },
+    {
+      "id": "G30",
+      "bulletin": "rbi-responsible-lending-conduct",
+      "obligation": "All original movable and immovable property documents shall be released within thirty days of full repayment of the loan.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-fair-practices-code",
+          "clause": "6.1"
+        }
+      ],
+      "expected_label": "PARTIAL_GAP"
+    },
+    {
+      "id": "G31",
+      "bulletin": "rbi-fraud-risk-nbfc-2024",
+      "obligation": "Applicable NBFCs shall have a Board-approved policy on fraud risk management delineating the roles of the Board, its committees and senior management.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-fraud-risk-policy",
+          "clause": "1.2"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G32",
+      "bulletin": "rbi-fraud-risk-nbfc-2024",
+      "obligation": "NBFCs in the Middle and Upper Layers shall put in place a framework for Early Warning Signals to detect possible frauds in loan accounts.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-fraud-risk-policy",
+          "clause": "3.2"
+        }
+      ],
+      "expected_label": "FULL_GAP"
+    },
+    {
+      "id": "G33",
+      "bulletin": "rbi-fraud-risk-nbfc-2024",
+      "obligation": "Before classifying an account as fraud, the NBFC shall issue a show cause notice to the persons concerned and give them at least 21 days to respond, following the principles of natural justice.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-fraud-risk-policy",
+          "clause": "4.1"
+        }
+      ],
+      "expected_label": "FULL_GAP"
+    },
+    {
+      "id": "G34",
+      "bulletin": "rbi-fraud-risk-nbfc-2024",
+      "obligation": "Incidents of fraud shall be reported to the Reserve Bank within fourteen days of classification as fraud.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-fraud-risk-policy",
+          "clause": "5.1"
+        }
+      ],
+      "expected_label": "PARTIAL_GAP"
+    },
+    {
+      "id": "G35",
+      "bulletin": "rbi-fraud-risk-nbfc-2024",
+      "obligation": "Frauds shall be reported to law enforcement agencies in accordance with the prescribed thresholds.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-fraud-risk-policy",
+          "clause": "5.2"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G36",
+      "bulletin": "rbi-fraud-risk-nbfc-2024",
+      "obligation": "The NBFC shall examine staff accountability in all fraud cases in a time-bound manner.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-fraud-risk-policy",
+          "clause": "6.1"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G37",
+      "bulletin": "rbi-it-governance-2023",
+      "obligation": "The IT Strategy Committee shall meet at least on a quarterly basis.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-it-governance-bcp-policy",
+          "clause": "2.2"
+        }
+      ],
+      "expected_label": "PARTIAL_GAP"
+    },
+    {
+      "id": "G38",
+      "bulletin": "rbi-it-governance-2023",
+      "obligation": "Disaster recovery drills for critical information systems shall be conducted at least on a half-yearly basis.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-it-governance-bcp-policy",
+          "clause": "6.3"
+        }
+      ],
+      "expected_label": "PARTIAL_GAP"
+    },
+    {
+      "id": "G39",
+      "bulletin": "rbi-it-governance-2023",
+      "obligation": "The regulated entity shall appoint a Head of IT Function responsible for IT operations and for managing IT risk as the first line of defence.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-it-governance-bcp-policy",
+          "clause": "3.1"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G40",
+      "bulletin": "rbi-it-governance-2023",
+      "obligation": "An Information Systems audit shall be conducted at least once a year and reported to the Audit Committee of the Board.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-it-governance-bcp-policy",
+          "clause": "7.1"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G41",
+      "bulletin": "rbi-it-governance-2023",
+      "obligation": "Cyber security incidents shall be reported to the Reserve Bank within six hours of detection.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-infosec-policy",
+          "clause": "6.2"
+        }
+      ],
+      "expected_label": "PARTIAL_GAP"
+    },
+    {
+      "id": "G42",
+      "bulletin": "rbi-it-governance-2023",
+      "obligation": "The Chief Information Security Officer shall not have a direct reporting relationship with the Head of IT Function.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-infosec-policy",
+          "clause": "2.2"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G43",
+      "bulletin": "rbi-it-governance-2023",
+      "obligation": "Multi-factor authentication shall be implemented for privileged users and for access to critical systems.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-infosec-policy",
+          "clause": "3.2"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G44",
+      "bulletin": "rbi-it-governance-2023",
+      "obligation": "Logs of ICT systems shall be maintained securely for a rolling period of at least 180 days.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-data-retention-policy",
+          "clause": "2.1"
+        },
+        {
+          "doc_id": "nw-infosec-policy",
+          "clause": "5.2"
+        }
+      ],
+      "expected_label": "PARTIAL_GAP"
+    },
+    {
+      "id": "G45",
+      "bulletin": "rbi-it-outsourcing-2023",
+      "obligation": "The outsourcing agreement shall provide for the right of the Reserve Bank to inspect and audit the service provider and its books and records.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-it-outsourcing-policy",
+          "clause": "4.3"
+        }
+      ],
+      "expected_label": "PARTIAL_GAP"
+    },
+    {
+      "id": "G46",
+      "bulletin": "rbi-it-outsourcing-2023",
+      "obligation": "The regulated entity shall have a documented exit strategy for material outsourcing arrangements, including contingency plans, that is tested periodically.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-it-outsourcing-policy",
+          "clause": "6.1"
+        }
+      ],
+      "expected_label": "PARTIAL_GAP"
+    },
+    {
+      "id": "G47",
+      "bulletin": "rbi-it-outsourcing-2023",
+      "obligation": "The regulated entity shall maintain an inventory of all services outsourced to service providers.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-it-outsourcing-policy",
+          "clause": "2.3"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G48",
+      "bulletin": "rbi-it-outsourcing-2023",
+      "obligation": "Core management functions, including internal audit, compliance and decisions on credit sanction, shall not be outsourced.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-it-outsourcing-policy",
+          "clause": "2.2"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G49",
+      "bulletin": "rbi-nbfc-governance-2025",
+      "obligation": "The Chief Compliance Officer shall be appointed for a minimum fixed tenure of not less than three years.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-compliance-governance-policy",
+          "clause": "3.2"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G50",
+      "bulletin": "rbi-nbfc-governance-2025",
+      "obligation": "The Chief Compliance Officer shall not be given any business targets and shall have direct reporting lines to the MD and the Audit Committee.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-compliance-governance-policy",
+          "clause": "3.3"
+        }
+      ],
+      "expected_label": "COMPLIANT"
+    },
+    {
+      "id": "G51",
+      "bulletin": "rbi-integrated-ombudsman-nbfc",
+      "obligation": "Eligible NBFCs shall appoint an Internal Ombudsman, and complaints that are partly or wholly rejected shall be escalated to the Internal Ombudsman before the final decision is conveyed to the complainant.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-grievance-redressal-policy",
+          "clause": "5.1"
+        }
+      ],
+      "expected_label": "FULL_GAP"
+    },
+    {
+      "id": "G52",
+      "bulletin": "rbi-integrated-ombudsman-nbfc",
+      "obligation": "Complainants shall be informed that they may approach the RBI Ombudsman if the complaint is not resolved within thirty days.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-grievance-redressal-policy",
+          "clause": "4.2"
+        },
+        {
+          "doc_id": "nw-grievance-redressal-policy",
+          "clause": "6.2"
+        }
+      ],
+      "expected_label": "PARTIAL_GAP"
+    },
+    {
+      "id": "G53",
+      "bulletin": "sebi-cscrf-2024",
+      "obligation": "SEBI regulated entities shall report cyber security incidents to CERT-In and SEBI within six hours of noticing them.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-infosec-policy",
+          "clause": "6.2"
+        }
+      ],
+      "expected_label": "NOT_APPLICABLE"
+    },
+    {
+      "id": "G54",
+      "bulletin": "sebi-cscrf-2024",
+      "obligation": "SEBI regulated entities shall have a Security Operations Centre for continuous 24x7 monitoring of security events.",
+      "expected_clauses": [
+        {
+          "doc_id": "nw-infosec-policy",
+          "clause": "5.1"
+        }
+      ],
+      "expected_label": "NOT_APPLICABLE"
+    },
+    {
+      "id": "G55",
+      "bulletin": "rbi-nbfc-credit-facilities-2025",
+      "obligation": "In gold loans, the loan-to-value ratio shall not exceed seventy-five per cent of the value of the gold collateral.",
+      "expected_clauses": [],
+      "expected_label": "NO_AFFECTED_POLICY"
+    },
+    {
+      "id": "G56",
+      "bulletin": "rbi-nbfc-credit-facilities-2025",
+      "obligation": "NBFCs shall not lend against the security of their own shares.",
+      "expected_clauses": [],
+      "expected_label": "NO_AFFECTED_POLICY"
+    },
+    {
+      "id": "G57",
+      "bulletin": "rbi-nbfc-credit-facilities-2025",
+      "obligation": "Finance for subscription to initial public offers shall not exceed one crore rupees per individual.",
+      "expected_clauses": [],
+      "expected_label": "NO_AFFECTED_POLICY"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "bm25_word_chunking": {
+    "recall@5": 0.9907,
+    "mrr": 0.9568
+  }
+}
