@@ -28,3 +28,6 @@ eval/results.json
 dump.rdb
 # image backups made with docker save
 *.tar
+
+# private interview prep
+docs/INTERVIEW_QUESTIONS.md
