@@ -1,0 +1,91 @@
+x-app: &app
+  build:
+    context: .
+    target: runtime
+  image: regwatch-app:latest
+  env_file: .env
+  environment:
+    # inside compose, services are reached by name; these override .env
+    REGWATCH_POSTGRES_DSN: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+    REGWATCH_REDIS_URL: redis://redis:6379/0
+    REGWATCH_QDRANT_URL: http://qdrant:6333
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+    qdrant: { condition: service_healthy }
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7.4-alpine
+    # Pure cache + rate-limit counters: no persistence, bounded memory, LRU eviction.
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.0
+    volumes:
+      - qdrant_data:/qdrant/storage
+    ports:
+      - "127.0.0.1:6333:6333"
+    healthcheck:
+      # The qdrant image ships without curl/wget; probe the port with bash's /dev/tcp.
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # One-shot: ingest the policies and any bulletins in data/bulletins, then exit.
+  # Idempotent: unchanged documents are skipped on every later `docker compose up`.
+  ingest:
+    <<: *app
+    command: ["sh", "-c", "python -m ingestion.cli --path data/policies --doc-type policy; python -m ingestion.cli --path data/bulletins --doc-type bulletin"]
+    volumes:
+      - ./data:/srv/data
+    restart: "no"
+
+  api:
+    <<: *app
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./eval:/srv/eval   # evaluation results land on the host
+    restart: unless-stopped
+
+  # docker compose --profile test run --rm test
+  test:
+    build:
+      context: .
+      target: test
+    profiles: ["test"]
+    environment:
+      REGWATCH_TEST_POSTGRES_DSN: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      REGWATCH_TEST_REDIS_URL: redis://redis:6379/15
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+volumes:
+  pg_data:
+  qdrant_data:
